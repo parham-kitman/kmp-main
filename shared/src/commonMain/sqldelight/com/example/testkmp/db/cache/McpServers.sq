@@ -1,0 +1,39 @@
+CREATE TABLE mcp_servers (
+  id TEXT NOT NULL PRIMARY KEY,
+  name TEXT NOT NULL,
+  category TEXT NOT NULL,
+  capabilities_json TEXT NOT NULL,
+  summary TEXT NOT NULL,
+  repository_url TEXT,
+  source_label TEXT NOT NULL,
+  updated_at_millis INTEGER NOT NULL
+);
+
+selectAll:
+SELECT
+  id,
+  name,
+  category,
+  capabilities_json,
+  summary,
+  repository_url,
+  source_label,
+  updated_at_millis
+FROM mcp_servers
+ORDER BY category COLLATE NOCASE, name COLLATE NOCASE;
+
+deleteAll:
+DELETE FROM mcp_servers;
+
+insertOrReplace:
+INSERT OR REPLACE INTO mcp_servers(
+  id,
+  name,
+  category,
+  capabilities_json,
+  summary,
+  repository_url,
+  source_label,
+  updated_at_millis
+)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?);

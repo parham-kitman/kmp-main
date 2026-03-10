@@ -1,0 +1,38 @@
+project: kmp-ios
+app_id: com.example.testkmp
+environment: local
+artifact_root: runs
+
+target:
+  platform: ios
+  source_path: /Users/parham/Projects/kmp/iosApp
+  bundle_id: com.example.testkmp.TestKMP
+  scheme: iosApp
+
+baseline:
+  project_path: /Users/parham/Projects/kmp/GenAI Hub v3/GenAI Hub v3.xcodeproj
+  scheme: GenAI Hub v3
+
+backend:
+  provider: xcode
+  simulator_name: iPhone 17
+  dry_run: true
+  droidrun_ios_url: ""
+
+schedule:
+  interval_minutes: 60
+  timezone: UTC
+
+runner:
+  mode: hybrid
+  max_cases: 2
+  max_steps_per_case: 20
+  max_run_minutes: 20
+
+planner:
+  provider: paid
+  model: gpt-4.1-mini
+
+reporting:
+  mcp_channel: ios-ai-test-incidents
+  include_screenshots: true

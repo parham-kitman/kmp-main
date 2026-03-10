@@ -1,0 +1,9 @@
+{
+  "servers": {
+    "xcode": {
+      "transport": "stdio",
+      "command": "xcrun",
+      "args": ["mcpbridge"]
+    }
+  }
+}

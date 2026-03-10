@@ -1,0 +1,4 @@
+interface:
+  display_name: "KMP Native UI Best Practices"
+  short_description: "Guide for KMP shared logic and native UI architecture"
+  default_prompt: "Use $kmp-native-ui-best-practices to plan shared module boundaries and native UI integration for this KMP task."

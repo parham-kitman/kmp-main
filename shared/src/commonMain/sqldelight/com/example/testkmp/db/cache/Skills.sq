@@ -1,0 +1,45 @@
+CREATE TABLE skills (
+  id TEXT NOT NULL PRIMARY KEY,
+  name TEXT NOT NULL,
+  summary TEXT NOT NULL,
+  category TEXT NOT NULL,
+  source_label TEXT NOT NULL,
+  is_official INTEGER NOT NULL,
+  repository_full_name TEXT NOT NULL,
+  skill_file_path TEXT NOT NULL,
+  branch TEXT NOT NULL,
+  updated_at_millis INTEGER NOT NULL
+);
+
+selectAll:
+SELECT
+  id,
+  name,
+  summary,
+  category,
+  source_label,
+  is_official,
+  repository_full_name,
+  skill_file_path,
+  branch,
+  updated_at_millis
+FROM skills
+ORDER BY is_official DESC, category COLLATE NOCASE, name COLLATE NOCASE;
+
+deleteAll:
+DELETE FROM skills;
+
+insertOrReplace:
+INSERT OR REPLACE INTO skills(
+  id,
+  name,
+  summary,
+  category,
+  source_label,
+  is_official,
+  repository_full_name,
+  skill_file_path,
+  branch,
+  updated_at_millis
+)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
